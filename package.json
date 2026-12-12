@@ -14,12 +14,12 @@
     "check": "python3 scripts/check-workflows.py && npm run build && npm run verify && npm run worker:check"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.4",
+    "@astrojs/sitemap": "3.7.7",
     "astro": "7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "typescript": "5.9.3",
-    "wrangler": "4.171.0"
+    "wrangler": "4.172.1"
   }
 }
