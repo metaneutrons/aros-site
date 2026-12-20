@@ -1,34 +1,27 @@
 #!/usr/bin/env python3
-"""Validate the landing-page Worker boundary before deployment."""
+"""Validate the landing-page Vercel publication boundary before deployment."""
 
 from __future__ import annotations
 
 import argparse
-import datetime
 import json
-import re
 import stat
 from pathlib import Path
 
 
 EXPECTED_CONFIGURATION = {
-    "$schema": "./node_modules/wrangler/config-schema.json",
-    "name": "aros-site",
-    "account_id": "9122b44fa4c05b23985d6a0b779caa01",
-    "compatibility_date": "2026-09-04",
-    "workers_dev": False,
-    "preview_urls": False,
-    "routes": [
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": None,
+    "installCommand": "",
+    "buildCommand": "",
+    "outputDirectory": "dist",
+    "trailingSlash": True,
+    "rewrites": [
         {
-            "pattern": "aros.metaneutrons.cc/*",
-            "zone_name": "metaneutrons.cc",
+            "source": "/aros-tools/(.*)",
+            "destination": "https://aros-tools-docs-metaneutrons.vercel.app/aros-tools/$1",
         }
     ],
-    "assets": {
-        "directory": "./dist",
-        "html_handling": "auto-trailing-slash",
-        "not_found_handling": "404-page",
-    },
 }
 
 
@@ -47,16 +40,9 @@ def validate_configuration(path: Path) -> None:
     try:
         configuration = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, json.JSONDecodeError) as error:
-        fail(f"cannot read strict JSON Worker configuration {path}: {error}")
+        fail(f"cannot read strict JSON Vercel configuration {path}: {error}")
     if configuration != EXPECTED_CONFIGURATION:
-        fail("Worker configuration differs from the static landing-page contract")
-    compatibility_date = configuration["compatibility_date"]
-    if re.fullmatch(r"20\d{2}-\d{2}-\d{2}", compatibility_date) is None:
-        fail("Worker compatibility_date is malformed")
-    try:
-        datetime.date.fromisoformat(compatibility_date)
-    except ValueError:
-        fail("Worker compatibility_date is not a calendar date")
+        fail("Vercel configuration differs from the static landing-page contract")
 
 
 def validate_assets(root: Path) -> None:
@@ -82,7 +68,7 @@ def validate_assets(root: Path) -> None:
                 fail(f"landing-page output contains a non-regular entry: {entry}")
     if files == 0:
         fail("landing-page output is empty")
-    print(f"validated {files} regular assets for the landing-page Worker")
+    print(f"validated {files} regular assets for the landing-page deployment")
 
 
 def main() -> None:

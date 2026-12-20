@@ -9,9 +9,8 @@
     "build": "astro check --minimumFailingSeverity hint && astro build",
     "sync": "node scripts/sync-releases.mjs",
     "verify": "node scripts/check-site.mjs",
-    "worker:check": "python3 scripts/check-publication.py --configuration wrangler.jsonc --assets dist && wrangler deploy --dry-run --outdir .wrangler-output",
-    "worker:deploy": "wrangler deploy",
-    "check": "python3 scripts/check-workflows.py && npm run build && npm run verify && npm run worker:check"
+    "check": "python3 scripts/check-workflows.py && npm run build && npm run verify && npm run publication:check",
+    "publication:check": "python3 scripts/check-publication.py --configuration vercel.json --assets dist"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
@@ -19,7 +18,6 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "typescript": "5.9.3",
-    "wrangler": "4.172.1"
+    "typescript": "5.9.3"
   }
 }
