@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "rewrites": [
+    {
+      "source": "/aros-tools/(.*)",
+      "destination": "https://aros-tools-docs.vercel.app/aros-tools/$1"
+    }
+  ]
+}

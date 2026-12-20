@@ -71,14 +71,15 @@ def main() -> None:
     codeql = by_name.get("codeql.yml", "")
     if not all((deploy, ci, codeql)):
         errors.append("CI, deployment, and CodeQL workflows are all required")
-    if deploy.count("secrets.CLOUDFLARE_API_TOKEN") != 1:
-        errors.append("deployment must consume exactly one Cloudflare secret")
+    if deploy.count("secrets.") != 1 or deploy.count("secrets.VERCEL_TOKEN") != 1:
+        errors.append("deployment must consume exactly one secret, the Vercel token")
     if deploy.count("environment: site-publication") != 1:
         errors.append("deployment must enter site-publication exactly once")
     for marker in (
         "trap cleanup EXIT",
         "trap 'exit 130' HUP INT TERM",
-        "unset CLOUDFLARE_API_TOKEN",
+        "unset VERCEL_TOKEN",
+        "vercel deploy --prebuilt --prod",
         "--proto '=https'",
         "--tlsv1.2",
         "https://aros.metaneutrons.cc/",

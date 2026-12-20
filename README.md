@@ -9,15 +9,16 @@ boundaries.
 
 | Public boundary | Owner |
 | --- | --- |
-| `aros.metaneutrons.cc/*` | this static landing-page Worker |
-| `aros.metaneutrons.cc/aros-tools` and `/aros-tools/*` | the more-specific `aros-tools-docs` Worker |
+| `aros.metaneutrons.cc/*` | this static landing page (Vercel project `aros-site`) |
+| `aros.metaneutrons.cc/aros-tools/*` | the `aros-tools-docs` Vercel project, reached through a rewrite |
 | `deb.metaneutrons.cc` | signed APT repository |
 | `aros-toolchains.metaneutrons.cc` | deterministic toolchain artifacts |
 | `aros-images.metaneutrons.cc` | future verified system images |
 
-Cloudflare selects the most specific matching Worker route, so the tools
-documentation remains independently deployable. This Worker has no R2 binding
-and cannot read or mutate release artifacts.
+`vercel.json` rewrites `/aros-tools/*` to the production deployment of
+`aros-tools-docs`, so the tools documentation remains independently
+deployable. The landing page is static and has no access to the release
+artifacts.
 
 ## Local development
 
@@ -32,19 +33,21 @@ npm run dev
 
 `npm run check` is the local and CI source of truth. It performs Astro type
 checking, a production build, output validation, publication-contract
-validation, and a Wrangler dry run.
+validation (`vercel.json` must match the expected static contract).
 
 ## Deployment
 
 Pull requests receive no credentials and run the complete dry-run gate. A push
 to protected `main` uploads the verified `dist` handoff. A separate deployment
-job enters the `site-publication` environment and receives exactly one secret:
-`CLOUDFLARE_API_TOKEN`.
+job enters the `site-publication` environment, receives exactly one secret,
+`VERCEL_TOKEN`, installs the pinned Vercel CLI outside the lockfile and runs
+`vercel pull`, `vercel build --prod` and `vercel deploy --prebuilt --prod`.
+With an empty build and install command, `vercel build` publishes the verified
+`dist` handoff unchanged. The job then compares the public page with
+`dist/index.html`.
 
-The token requires Workers Scripts edit on the `lexICT` account and Workers
-Routes edit in the `metaneutrons.cc` zone. It requires no R2 permission. Do not
-merge a deployment change until the protected environment and credential are
-present.
+The token must be scoped to the `metaneutrons` Vercel team. Do not merge a
+deployment change until the protected environment and credential are present.
 
 ## License
 
