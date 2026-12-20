@@ -15,8 +15,9 @@ boundaries.
 | `aros-toolchains.metaneutrons.cc` | deterministic toolchain artifacts |
 | `aros-images.metaneutrons.cc` | future verified system images |
 
-`vercel.json` rewrites `/aros-tools/*` to the production deployment of
-`aros-tools-docs`, so the tools documentation remains independently
+`vercel.json` rewrites `/aros-tools/*` to the team-scoped production alias
+`aros-tools-docs-metaneutrons.vercel.app` (plain `<name>.vercel.app` names can
+belong to other accounts), so the tools documentation remains independently
 deployable. The landing page is static and has no access to the release
 artifacts.
 

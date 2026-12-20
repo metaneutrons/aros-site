@@ -19,7 +19,7 @@ EXPECTED_CONFIGURATION = {
     "rewrites": [
         {
             "source": "/aros-tools/(.*)",
-            "destination": "https://aros-tools-docs.vercel.app/aros-tools/$1",
+            "destination": "https://aros-tools-docs-metaneutrons.vercel.app/aros-tools/$1",
         }
     ],
 }
