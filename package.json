@@ -13,7 +13,7 @@
     "publication:check": "python3 scripts/check-publication.py --configuration vercel.json --assets dist"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.7",
+    "@astrojs/sitemap": "3.7.8",
     "astro": "7.4.14"
   },
   "devDependencies": {
