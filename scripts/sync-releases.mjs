@@ -21,6 +21,7 @@ const dataFile = path.join(root, 'src/data/releases.json');
 const SOURCES = {
   tools: 'metaneutrons/aros-tools',
   toolchains: 'metaneutrons/aros-toolchains',
+  rust: 'metaneutrons/ami-rust',
 };
 const SEMVER_TAG = /^v(\d+)\.(\d+)\.(\d+)$/;
 const SITE = 'https://aros.metaneutrons.cc/';

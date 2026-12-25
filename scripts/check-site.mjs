@@ -105,12 +105,15 @@ try {
     '<title>AROS source, tools and toolchains</title>',
     'class="beta-badge" aria-label="Beta — not production-ready"',
     'href="/aros-tools/"',
-    'href="https://github.com/metaneutrons/AROS-NX"',
+    'href="https://github.com/metaneutrons/AROS"',
     'href="https://github.com/metaneutrons/aros-toolchains"',
     `href="${releases.tools.url}"`,
+    'href="https://github.com/metaneutrons/ami-rust"',
     `href="${releases.toolchains.url}"`,
+    `href="${releases.rust.url}"`,
     `Stable v${releases.tools.version}`,
     `Stable v${releases.toolchains.version}`,
+    `Stable v${releases.rust.version}`,
   ]) {
     if (!index.includes(marker)) {
       fail(`landing page lacks required marker: ${marker}`);
@@ -122,6 +125,7 @@ try {
     'available as prereleases',
     'Public prerelease',
     'verified system images',
+    'AROS-NX',
   ]) {
     if (index.includes(stale)) {
       fail(`landing page retains stale release copy: ${stale}`);

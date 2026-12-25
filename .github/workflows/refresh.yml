@@ -1,7 +1,7 @@
 name: Refresh release numbers
 
-# The release numbers on the landing page come from aros-tools and
-# aros-toolchains. The deploy workflow fetches them while it builds, so this
+# The release numbers on the landing page come from aros-tools,
+# aros-toolchains and ami-rust. The deploy workflow fetches them while it builds, so this
 # workflow only decides whether a deploy is due: it compares the latest stable
 # releases with what the live page links to and dispatches Deploy when they
 # differ. Nothing is committed, because main is protected.

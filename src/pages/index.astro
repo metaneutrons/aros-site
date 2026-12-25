@@ -2,17 +2,17 @@
 import '../styles/global.css';
 import releases from '../data/releases.json';
 
-const { tools, toolchains } = releases;
+const { tools, toolchains, rust } = releases;
 
 const projects = [
   {
     number: '01',
     label: 'Source integration',
-    title: 'AROS-NX',
+    title: 'AROS source',
     description:
-      'An upstream-tracking fork for AROS patches and integrated product builds.',
-    primary: { label: 'Explore the source', href: 'https://github.com/metaneutrons/AROS-NX' },
-    secondary: { label: 'Upstream AROS', href: 'https://github.com/aros-development-team/AROS' },
+      'Upstream AROS is the source. The fork holds one branch per change for upstream, and a next branch that combines those not merged yet.',
+    primary: { label: 'Upstream AROS', href: 'https://github.com/aros-development-team/AROS' },
+    secondary: { label: 'Browse the fork', href: 'https://github.com/metaneutrons/AROS' },
     tone: 'cyan',
   },
   {
@@ -37,6 +37,16 @@ const projects = [
   },
   {
     number: '04',
+    label: 'Rust development',
+    title: 'ami-rust',
+    description:
+      `v${rust.version} Rust compiler, Cargo, and AROS libraries for PC x86-64, ABI-v1 and ABI-v11. Rust std is experimental.`,
+    primary: { label: 'Read the documentation', href: 'https://ami-rust.metaneutrons.cc/' },
+    secondary: { label: 'Browse the code', href: 'https://github.com/metaneutrons/ami-rust' },
+    tone: 'rose',
+  },
+  {
+    number: '05',
     label: 'Distribution',
     title: 'System images',
     description:
@@ -68,7 +78,7 @@ const principles = [
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width" />
-    <meta name="description" content="AROS-NX source, AROS tools, and released cross-toolchains. System images are not yet available." />
+    <meta name="description" content="AROS source, host tools, cross-toolchains, and Rust for AROS. System images are not yet available." />
     <meta name="theme-color" content="#071014" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="AROS source, tools and toolchains" />
@@ -116,34 +126,33 @@ const principles = [
       <section class="hero" aria-labelledby="hero-title">
         <div class="hero-grid" aria-hidden="true"></div>
         <div class="hero-copy">
-          <p class="eyebrow"><span></span> AROS-NX · AROS tools · cross-toolchains</p>
+          <p class="eyebrow"><span></span> AROS tools · toolchains · ami-rust</p>
           <h1 id="hero-title">Build AROS<br />with <em>known inputs.</em></h1>
           <p class="hero-lede">
-            AROS source, host tools, and cross-compilers in separate repositories.
+            Host tools, cross-compilers, and a Rust toolchain for AROS.
             Build from a known source revision with a selected toolchain.
           </p>
           <div class="button-row">
             <a class="button primary" href="/aros-tools/">Start with AROS tools</a>
-            <a class="button secondary" href="https://github.com/metaneutrons/AROS-NX">View AROS-NX</a>
+            <a class="button secondary" href="https://ami-rust.metaneutrons.cc/">Write Rust for AROS</a>
           </div>
           <p class="independence">An independent project; not the upstream AROS repository.</p>
         </div>
 
-        <div class="build-card" aria-label="Example AROS build workflow">
+        <div class="build-card" aria-label="Example AROS source workflow">
           <div class="window-bar">
             <div><span></span><span></span><span></span></div>
-            <p>aros · pc-x86_64</p>
+            <p>aros · upstream source</p>
             <p>01</p>
           </div>
           <div class="terminal">
-            <p><span class="prompt">$</span> aros source init ~/Source/AROS-NX <span class="continuation">\</span></p>
-            <p class="indent">--upstream https://github.com/metaneutrons/AROS-NX.git <span class="continuation">\</span></p>
-            <p class="indent">--ref refs/heads/main</p>
+            <p><span class="prompt">$</span> aros source init ~/Source/AROS</p>
             <p class="response"><span>✓</span> source identity verified</p>
-            <p><span class="prompt">$</span> aros setup --preset pc-x86_64</p>
-            <p class="response"><span>✓</span> toolchain checksum verified</p>
-            <p><span class="prompt">$</span> aros build --preset pc-x86_64</p>
-            <p class="response"><span>✓</span> build graph ready</p>
+            <p><span class="prompt">$</span> cd ~/Source/AROS</p>
+            <p><span class="prompt">$</span> aros info</p>
+            <p class="response"><span>✓</span> host and target profiles listed</p>
+            <p><span class="prompt">$</span> aros source sync --branch master</p>
+            <p class="response"><span>✓</span> source up to date</p>
             <p class="cursor-line"><span class="prompt">$</span><span class="cursor"></span></p>
           </div>
           <div class="signal signal-one"><i></i><i></i><i></i></div>
@@ -231,17 +240,19 @@ const principles = [
           <h2 id="roadmap-title">Tools and toolchains.<br />No images yet.</h2>
           <p>
             Stable releases are available for
-            {' '}<a href={tools.url}>AROS tools v{tools.version}</a>
+            {' '}<a href={tools.url}>AROS tools v{tools.version}</a>,
+            {' '}<a href={toolchains.url}>AROS Toolchains v{toolchains.version}</a>,
             {' '}and
-            {' '}<a href={toolchains.url}>AROS Toolchains v{toolchains.version}</a>.
+            {' '}<a href={rust.url}>ami-rust v{rust.version}</a>.
             {' '}No system images are published yet.
           </p>
           <a class="text-link" href="/aros-tools/reference/release-status/">See release status <span aria-hidden="true">→</span></a>
         </div>
         <div class="status-board" aria-label="Ecosystem publication status">
-          <div><span class="status-dot active"></span><strong>Source</strong><small>Public integration fork</small></div>
+          <div><span class="status-dot active"></span><strong>Source</strong><small>Upstream AROS</small></div>
           <div><span class="status-dot live"></span><strong>Tools</strong><small>Stable v{tools.version}</small></div>
           <div><span class="status-dot live"></span><strong>Toolchains</strong><small>Stable v{toolchains.version}</small></div>
+          <div><span class="status-dot live"></span><strong>Rust</strong><small>Stable v{rust.version}</small></div>
           <div><span class="status-dot planned"></span><strong>Images</strong><small>Not published</small></div>
         </div>
       </section>
@@ -252,7 +263,7 @@ const principles = [
           <h2>Build AROS with the tools.</h2>
         </div>
         <div class="button-row">
-          <a class="button primary" href="/aros-tools/getting-started/quick-start/">Open the quick start</a>
+          <a class="button primary" href="/aros-tools/getting-started/installation/">Install AROS tools</a>
           <a class="button secondary" href="https://github.com/aros-development-team/AROS">Visit upstream AROS</a>
         </div>
       </section>

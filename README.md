@@ -12,7 +12,9 @@ boundaries.
 | `aros.metaneutrons.cc/*` | this static landing page (Vercel project `aros-site`) |
 | `aros.metaneutrons.cc/aros-tools/*` | the `aros-tools-docs` Vercel project, reached through a rewrite |
 | `deb.metaneutrons.cc` | signed APT repository |
-| `aros-toolchains.metaneutrons.cc` | deterministic toolchain artifacts |
+| `ami-rust.metaneutrons.cc` | ami-rust documentation (GitHub Pages) |
+| `crates.metaneutrons.cc` | ami-rust Cargo registry |
+| GitHub Releases of `aros-toolchains` | deterministic toolchain artifacts |
 | `aros-images.metaneutrons.cc` | future verified system images |
 
 `vercel.json` rewrites `/aros-tools/*` to the team-scoped production alias
@@ -20,6 +22,10 @@ boundaries.
 belong to other accounts), so the tools documentation remains independently
 deployable. The landing page is static and has no access to the release
 artifacts.
+
+The release numbers of aros-tools, aros-toolchains and ami-rust are fetched from
+GitHub when the site is deployed. `src/data/releases.json` is only the fallback
+for a failed request.
 
 ## Local development
 
