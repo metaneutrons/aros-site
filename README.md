@@ -53,6 +53,10 @@ With an empty build and install command, `vercel build` publishes the verified
 `dist` handoff unchanged. The job then compares the public page with
 `dist/index.html`.
 
+After every run the `report` job checks the result. A failed build or deployment
+opens a GitHub issue assigned to the owner, further failures comment on it, and
+the next successful deployment closes it.
+
 The token must be scoped to the `metaneutrons` Vercel team. Do not merge a
 deployment change until the protected environment and credential are present.
 

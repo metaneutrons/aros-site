@@ -87,6 +87,13 @@ def main() -> None:
     ):
         if marker not in deploy:
             errors.append(f"deployment omits security marker: {marker}")
+    for marker in (
+        "needs: [build, deploy]",
+        "if: ${{ !cancelled() }}",
+        "run: scripts/report-deploy.sh",
+    ):
+        if marker not in deploy:
+            errors.append(f"deployment does not report failures: {marker}")
     for name, text in (("ci.yml", ci), ("codeql.yml", codeql)):
         if "secrets." in text or "environment:" in text:
             errors.append(f"{name} must remain credential-free")
